@@ -846,10 +846,23 @@ footer{
   color:var(--forest-950);
   display:flex; align-items:center; justify-content:center;
   box-shadow:0 14px 32px -10px oklch(74% 0.14 80 / 0.6);
-  transition:transform 0.35s var(--ease-out-quart), box-shadow 0.35s var(--ease-out-quart);
+  transition:transform 0.35s var(--ease-out-quart), box-shadow 0.35s var(--ease-out-quart), opacity 0.3s var(--ease-out-quart);
 }
 .wa-float svg{ width:26px; height:26px; }
 .wa-float:hover{ transform:translateY(-3px) scale(1.05); }
+.wa-float.is-hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(8px) scale(0.9);
+}
+
+@media (max-width:600px){
+  .wa-float{
+    right:14px; bottom:14px;
+    width:46px; height:46px;
+  }
+  .wa-float svg{ width:22px; height:22px; }
+}
 .wa-float::before{
   content:'';
   position:absolute; inset:-6px;

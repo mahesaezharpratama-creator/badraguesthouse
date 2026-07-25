@@ -3,6 +3,21 @@
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Floating WA button: hide near final CTA (has its own WA button) ---------- */
+  const waFloat = document.querySelector('.wa-float');
+  const finalCta = document.querySelector('.final-cta');
+  if (waFloat && finalCta && 'IntersectionObserver' in window) {
+    const ctaIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          waFloat.classList.toggle('is-hidden', entry.isIntersecting);
+        });
+      },
+      { threshold: 0.15 }
+    );
+    ctaIO.observe(finalCta);
+  }
+
   /* ---------- Header scroll state ---------- */
   const header = document.getElementById('siteHeader');
   const onScroll = () => {
